@@ -7,9 +7,11 @@ AI知识每日一课 · 小红书图文生成器
 """
 
 import asyncio
+import base64
 import sys
 from pathlib import Path
 from playwright.async_api import async_playwright
+import requests as _requests
 
 # ── 画布尺寸 (HTML × 2倍率 = PNG) ─────────────────────────────────
 W, H = 540, 720   # → 输出 1080×1440 PNG（3:4 小红书推荐比例）
@@ -22,6 +24,99 @@ BORDER = "#EDE0C4"
 
 # ── 每日课程数据 ──────────────────────────────────────────────────
 DAYS = {
+
+    5: {
+        "topic":    "AI 编程准则",
+        "subtitle": "让 Claude 代码质量翻倍的一个文件",
+        "emoji":    "🧑‍💻",
+        "accent":   "#F59E0B",
+        "slides": [
+            {
+                "type":      "points",
+                "name":      "是什么",
+                "image_url": "https://opengraph.githubassets.com/6c8d3da35b72c768d6852de10f227ab73d8c9b21d8ee3b529751f0b48d8ac9fb/forrestchang/andrej-karpathy-skills",
+                "image_cap": "github.com/forrestchang/andrej-karpathy-skills · ⭐ 93.3k",
+                "title":     "这个仓库解决什么问题？",
+                "points": [
+                    ("背景", "Andrej Karpathy（特斯拉 AI 前负责人）总结了 AI 写代码的常见坑"),
+                    ("内容", "一个 CLAUDE.md 文件，4条行为准则，放进项目根目录就生效"),
+                    ("热度", "本周新增 29,944 颗星 — 开发者社区一周内自发传播验证"),
+                ],
+                "highlight": "一个文件，让 AI 从「差不多先生」变成「精准执行者」"
+            },
+            {
+                "type":        "quote",
+                "name":        "官方原文",
+                "source":      "github.com/forrestchang/andrej-karpathy-skills",
+                "source_date": "CLAUDE.md",
+                "title":       "它具体说了什么？",
+                "quotes": [
+                    (
+                        "Don't assume. Don't hide confusion. Surface tradeoffs.",
+                        "别瞎猜，别藏困惑，把权衡摆出来 — <b>不确定就直接问</b>"
+                    ),
+                    (
+                        "Minimum code that solves the problem. Nothing speculative.",
+                        "<b>最少代码解决问题</b>，不加没人要的功能，不写「以防万一」的代码"
+                    ),
+                    (
+                        "Every changed line should trace directly to the user's request.",
+                        "每一行改动都要能<b>直接对应到用户需求</b>，不「顺手优化」无关的东西"
+                    ),
+                ],
+                "highlight": "核心：让 AI 像高级工程师一样思考，而不是表演勤奋"
+            },
+            {
+                "type":  "flow",
+                "name":  "背后逻辑",
+                "title": "为什么 AI 写代码总会「跑偏」？",
+                "flow": [
+                    ("🗣️", "你说「改一下」",   "需求描述模糊"),
+                    ("🤔", "AI 过度解读",      "以为要重构整个模块"),
+                    ("✨", "加了很多东西",     "「顺手」优化了一堆没要的"),
+                    ("😤", "你不满意",         "「我只是想改个变量名」"),
+                ],
+                "highlight": "CLAUDE.md 就是给 AI 装上「少动手、先确认」的刹车"
+            },
+            {
+                "type":  "grid",
+                "name":  "怎么用",
+                "title": "怎么用到自己的项目里？",
+                "items": [
+                    ("📥", "复制文件",   "把 CLAUDE.md 放进项目根目录"),
+                    ("✏️", "按需修改",   "删不适用的规则，加项目特定说明"),
+                    ("🤖", "自动生效",   "Claude Code 启动时自动读取遵守"),
+                    ("🔁", "持续迭代",   "遇到新问题随时更新这个文件"),
+                ],
+                "highlight": "一次配置，长期生效 — 不用每次对话重复交代"
+            },
+        ],
+        "copy": """这周有个仓库爆了——
+
+一个叫 andrej-karpathy-skills 的 GitHub 项目，7天涨了近 3 万颗星。
+
+它只有一个文件：CLAUDE.md。
+
+这个文件是有人从 Andrej Karpathy（特斯拉 AI 前负责人）的言论里提炼出来的，专门解决一个问题：
+
+为什么 AI 写的代码，总感觉「差那么一口气」？
+
+原因其实很简单——AI 喜欢「表演勤奋」。
+
+你说改个变量名，它顺手重构了三个函数；你说修个 bug，它加了五个你没要的功能。
+
+CLAUDE.md 给 AI 装了 4 条行为准则：
+① 不确定就问，别瞎猜
+② 最少代码解决问题
+③ 只改必须改的
+④ 先定义「完成标准」再动手
+
+把这个文件丢进项目根目录，Claude Code 会自动遵守，从此告别「AI 自由发挥」。
+
+你有没有遇到过 AI 帮倒忙的经历 👇
+
+#Claude #AI编程 #开发者工具 #Karpathy #ClaudeCode"""
+    },
 
     4: {
         "topic":    "云端 AI 降级",
@@ -679,6 +774,37 @@ def quote_slide_html(day: int, topic: str, slide: dict, slide_idx: int,
 </body></html>"""
 
 
+def fetch_image_b64(url: str):
+    """下载图片并返回 base64 data URI，供 HTML 内嵌使用"""
+    try:
+        r = _requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+        r.raise_for_status()
+        ct = r.headers.get("content-type", "image/jpeg").split(";")[0]
+        # HEIF 格式 Chromium 支持，但 mime 需修正
+        if "heif" in ct or url.endswith(".heif"):
+            ct = "image/heif"
+        b64 = base64.b64encode(r.content).decode()
+        return f"data:{ct};base64,{b64}"
+    except Exception as e:
+        print(f"  ⚠️  图片下载失败 ({url[:60]}...): {e}")
+        return None
+
+
+def _resolve_images(slides: list) -> list:
+    """把所有 slide 中的 image_url 预下载为 base64，返回新列表"""
+    resolved = []
+    for slide in slides:
+        s = dict(slide)
+        if s.get("image_url"):
+            b64 = fetch_image_b64(s["image_url"])
+            if b64:
+                s["image_url"] = b64   # 替换为 data URI
+            else:
+                s.pop("image_url", None)  # 下载失败则不显示
+        resolved.append(s)
+    return resolved
+
+
 def make_html(day: int, card_idx: int) -> str:
     """card_idx: 0=封面, 1/2/3/...=内容图"""
     d = DAYS[day]
@@ -717,15 +843,21 @@ async def generate_day(day: int):
         print(f"❌  Day {day} 的内容还未录入，请告知 Claude 生成。")
         return
 
-    d = DAYS[day]
+    d = dict(DAYS[day])
     out_dir = Path("output") / f"day{day:02d}"
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    # 预下载所有 image_url → base64，避免 Playwright 被防盗链拦截
+    print(f"\n📅 Day {day:02d} · {d['topic']}")
+    print(f"   🌐 预下载图片资源...")
+    d["slides"] = _resolve_images(d["slides"])
+    # 临时替换 DAYS[day] 供 make_html 使用
+    DAYS[day] = d
 
     total = len(d["slides"]) + 1  # 封面 + 内容图
     names = [f"{i:02d}_{'封面' if i == 0 else d['slides'][i-1].get('name', f'内容{i}')}"
              for i in range(total)]
 
-    print(f"\n📅 Day {day:02d} · {d['topic']}")
     for i in range(total):
         html = make_html(day, i)
         png_path = out_dir / f"{names[i]}.png"

@@ -1,5 +1,62 @@
 # 更新日志
 
+## v2.1.0 · 2026-04-28
+
+### 图片加载优化：防盗链问题修复
+
+新增 `fetch_image_b64()` 函数，在渲染前将 `image_url` 预下载并转为 base64 Data URI 内嵌进 HTML，彻底解决 GitHub OG 图、Anthropic CDN 图等外部图片因防盗链导致的空白问题。
+
+渲染流程变化：
+
+```
+之前：HTML <img src="https://...">  →  Playwright 渲染时网络请求被拒
+现在：提前 requests 下载 → base64 内嵌 → Playwright 离线渲染
+```
+
+### 内容案例：Day 05 · AI 编程准则
+
+> 话题来源：GitHub Trending ⭐ +29,944 本周  
+> 仓库：[forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills)  
+> 内容：Andrej Karpathy（特斯拉 AI 前负责人）总结的 AI 编程行为准则 CLAUDE.md
+
+#### 封面
+
+![封面](examples/day05/00_封面.png)
+
+#### 01 · 是什么（含 GitHub 仓库预览图）
+
+![是什么](examples/day05/01_是什么.png)
+
+#### 02 · 官方原文（CLAUDE.md 关键原句）
+
+![官方原文](examples/day05/02_官方原文.png)
+
+#### 03 · 背后逻辑
+
+![背后逻辑](examples/day05/03_背后逻辑.png)
+
+#### 04 · 怎么用
+
+![怎么用](examples/day05/04_怎么用.png)
+
+#### 文案
+
+> 这周有个仓库爆了——
+>
+> 一个叫 andrej-karpathy-skills 的 GitHub 项目，7天涨了近 3 万颗星。它只有一个文件：CLAUDE.md。
+>
+> 这个文件是有人从 Andrej Karpathy（特斯拉 AI 前负责人）的言论里提炼出来的，专门解决一个问题：为什么 AI 写的代码，总感觉「差那么一口气」？
+>
+> 原因其实很简单——AI 喜欢「表演勤奋」。你说改个变量名，它顺手重构了三个函数；你说修个 bug，它加了五个你没要的功能。
+>
+> CLAUDE.md 给 AI 装了 4 条行为准则：① 不确定就问，别瞎猜 ② 最少代码解决问题 ③ 只改必须改的 ④ 先定义「完成标准」再动手
+>
+> 把这个文件丢进项目根目录，Claude Code 会自动遵守，从此告别「AI 自由发挥」。
+>
+> 你有没有遇到过 AI 帮倒忙的经历 👇
+
+---
+
 ## v2.0.0 · 2026-04-28
 
 ### 新增内容源：GitHub Trending
