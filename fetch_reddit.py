@@ -7,7 +7,8 @@ AI 热点内容抓取器（Reddit + Hacker News + GitHub Trending）
 import re
 import requests
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from egg_ai_rank import rank
 from bs4 import BeautifulSoup
 
 HEADERS = {
@@ -183,6 +184,8 @@ def fetch_hackernews() -> list:
                     "score":    item.get("score", 0),
                     "comments": item.get("descendants", 0),
                     "url":      item.get("url") or f"https://news.ycombinator.com/item?id={item_id}",
+                    "discussion_url": f"https://news.ycombinator.com/item?id={item_id}",
+                    "published_at": datetime.fromtimestamp(item.get("time", 0), timezone.utc).isoformat(),
                     "body":     item.get("text", "") or "",
                     "created":  datetime.fromtimestamp(item.get("time", 0)).strftime("%Y-%m-%d"),
                     "_boost":   0,
@@ -242,6 +245,8 @@ def summarize_reddit_post(post: dict) -> dict:
         "score":    post.get("score", 0),
         "comments": post.get("num_comments") or post.get("comments", 0),
         "url":      post.get("url") or f"https://reddit.com{post.get('permalink', '')}",
+        "discussion_url": "https://www.reddit.com" + post["permalink"] if post.get("permalink") else None,
+        "published_at": datetime.fromtimestamp(post["created_utc"], timezone.utc).isoformat() if post.get("created_utc") else None,
         "body":     body,
         "created":  datetime.fromtimestamp(post.get("created_utc", 0)).strftime("%Y-%m-%d"),
         "_boost":   0,
@@ -264,14 +269,13 @@ def main():
         for p in raw:
             if is_quality(p):
                 s = summarize_reddit_post(p)
-                s["_boost"] = boost_score(s)
+                s["period"] = t
                 all_posts.append(s)
 
     # ── Hacker News ──
     print(f"  📡 Hacker News")
     for p in fetch_hackernews():
         if is_quality(p):
-            p["_boost"] = boost_score(p)
             all_posts.append(p)
 
     # ── GitHub Trending（daily + weekly 各抓一次，去重）──
@@ -288,14 +292,10 @@ def main():
             p["_boost"] = boost_score(p)
             all_posts.append(p)
 
-    # ── 去重 + 综合排序 ──
-    seen_titles, unique = set(), []
-    for p in sorted(all_posts, key=lambda x: x["_boost"], reverse=True):
-        if p["title"] not in seen_titles:
-            seen_titles.add(p["title"])
-            unique.append(p)
-
-    top = unique[:15]
+    # 新版五维排序：先对完整候选池评分，再合并话题并截取 Top 15
+    top = rank(all_posts, datetime.now(timezone.utc))[:15]
+    for p in top:
+        p["_boost"] = p["rank_score"]  # 保留旧字段，供下游兼容
 
     # ── 展示 ──
     print(f"\n{'─'*74}")
@@ -319,7 +319,7 @@ def main():
 
         body_preview = f"\n     └─ {p['body'][:88]}..." if p.get("body") else ""
         print(f"  [{i:02d}]  {tag:<24} {p['created']}  {meta}")
-        print(f"        {p['title']}{body_preview}")
+        print(f"        [{p['rank_score']:.2f}] {p['title']}{body_preview}")
         print()
 
     print(f"{'─'*74}")
