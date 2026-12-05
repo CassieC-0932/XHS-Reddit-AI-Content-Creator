@@ -1,0 +1,11 @@
+test_dedup (test_egg_ai_rank.Tests.test_dedup) ... ok
+test_github_date (test_egg_ai_rank.Tests.test_github_date) ... ok
+test_heat (test_egg_ai_rank.Tests.test_heat) ... ok
+test_links (test_egg_ai_rank.Tests.test_links) ... ok
+test_order (test_egg_ai_rank.Tests.test_order) ... ok
+test_stale (test_egg_ai_rank.Tests.test_stale) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
