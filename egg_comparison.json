@@ -1,0 +1,252 @@
+{
+  "candidate_count": 6,
+  "unique_count": 5,
+  "old": [
+    {
+      "title": "CUDA kernel inference engine",
+      "score": 12000,
+      "_source": "github",
+      "url": "https://github.com/example/kernel",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "stars_gained": 12000,
+      "old_score": 84000.0
+    },
+    {
+      "title": "Tensor compiler benchmark",
+      "score": 4000,
+      "_source": "github",
+      "url": "https://github.com/example/compiler",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "stars_gained": 4000,
+      "old_score": 24000.0
+    },
+    {
+      "title": "New model rumor",
+      "score": 900,
+      "_source": "reddit",
+      "url": "https://reddit.com/r/example/comments/c",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "old_score": 1800.0
+    },
+    {
+      "title": "How AI privacy affects everyday work and email",
+      "score": 220,
+      "_source": "reddit",
+      "url": "https://openai.com/example",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "discussion_url": "https://reddit.com/r/example/comments/a",
+      "old_score": 220.0
+    },
+    {
+      "title": "Why AI search mistakes matter for students",
+      "score": 180,
+      "_source": "reddit",
+      "url": "https://reddit.com/r/example/comments/b",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "old_score": 180.0
+    },
+    {
+      "title": "How AI privacy affects everyday work and email: guide",
+      "score": 160,
+      "_source": "hn",
+      "url": "https://openai.com/example?utm_source=hn",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "discussion_url": "https://news.ycombinator.com/item?id=1",
+      "old_score": 160.0
+    }
+  ],
+  "new": [
+    {
+      "title": "How AI privacy affects everyday work and email: guide",
+      "score": 160,
+      "_source": "hn",
+      "url": "https://openai.com/example?utm_source=hn",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "discussion_url": "https://news.ycombinator.com/item?id=1",
+      "rank_score": 74.76,
+      "components": {
+        "relevance": 97,
+        "knowledge": 59,
+        "heat": 50.0,
+        "freshness": 79.37,
+        "credibility": 90
+      },
+      "relevance_hits": [
+        "work",
+        "email",
+        "everyday",
+        "privacy"
+      ],
+      "knowledge_hits": [
+        "how",
+        "guide"
+      ],
+      "credibility_reason": "official-domain candidate",
+      "freshness_known": true,
+      "old_score": 160.0,
+      "related_sources": [
+        {
+          "platform": "hn",
+          "title": "How AI privacy affects everyday work and email: guide",
+          "url": "https://openai.com/example?utm_source=hn",
+          "discussion_url": "https://news.ycombinator.com/item?id=1"
+        },
+        {
+          "platform": "reddit",
+          "title": "How AI privacy affects everyday work and email",
+          "url": "https://openai.com/example",
+          "discussion_url": "https://reddit.com/r/example/comments/a"
+        }
+      ]
+    },
+    {
+      "title": "Why AI search mistakes matter for students",
+      "score": 180,
+      "_source": "reddit",
+      "url": "https://reddit.com/r/example/comments/b",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "rank_score": 47.31,
+      "components": {
+        "relevance": 43,
+        "knowledge": 42,
+        "heat": 40.0,
+        "freshness": 79.37,
+        "credibility": 40
+      },
+      "relevance_hits": [
+        "search"
+      ],
+      "knowledge_hits": [
+        "why"
+      ],
+      "credibility_reason": "community or unknown source",
+      "freshness_known": true,
+      "old_score": 180.0,
+      "related_sources": [
+        {
+          "platform": "reddit",
+          "title": "Why AI search mistakes matter for students",
+          "url": "https://reddit.com/r/example/comments/b",
+          "discussion_url": null
+        }
+      ]
+    },
+    {
+      "title": "New model rumor",
+      "score": 900,
+      "_source": "reddit",
+      "url": "https://reddit.com/r/example/comments/c",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "rank_score": 39.66,
+      "components": {
+        "relevance": 25,
+        "knowledge": 25,
+        "heat": 60.0,
+        "freshness": 79.37,
+        "credibility": 20
+      },
+      "relevance_hits": [],
+      "knowledge_hits": [],
+      "credibility_reason": "unverified claim",
+      "freshness_known": true,
+      "old_score": 1800.0,
+      "related_sources": [
+        {
+          "platform": "reddit",
+          "title": "New model rumor",
+          "url": "https://reddit.com/r/example/comments/c",
+          "discussion_url": null
+        }
+      ]
+    },
+    {
+      "title": "Tensor compiler benchmark",
+      "score": 4000,
+      "_source": "github",
+      "url": "https://github.com/example/compiler",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "stars_gained": 4000,
+      "rank_score": 29.88,
+      "components": {
+        "relevance": 1,
+        "knowledge": 42,
+        "heat": 41.67,
+        "freshness": 35,
+        "credibility": 55
+      },
+      "relevance_hits": [],
+      "knowledge_hits": [
+        "benchmark"
+      ],
+      "credibility_reason": "repository; claims not verified",
+      "freshness_known": false,
+      "old_score": 24000.0,
+      "related_sources": [
+        {
+          "platform": "github",
+          "title": "Tensor compiler benchmark",
+          "url": "https://github.com/example/compiler",
+          "discussion_url": null
+        }
+      ]
+    },
+    {
+      "title": "CUDA kernel inference engine",
+      "score": 12000,
+      "_source": "github",
+      "url": "https://github.com/example/kernel",
+      "comments": 20,
+      "body": "",
+      "created": "2026-12-04",
+      "stars_gained": 12000,
+      "rank_score": 28.67,
+      "components": {
+        "relevance": 0,
+        "knowledge": 25,
+        "heat": 58.33,
+        "freshness": 35,
+        "credibility": 55
+      },
+      "relevance_hits": [],
+      "knowledge_hits": [],
+      "credibility_reason": "repository; claims not verified",
+      "freshness_known": false,
+      "old_score": 84000.0,
+      "related_sources": [
+        {
+          "platform": "github",
+          "title": "CUDA kernel inference engine",
+          "url": "https://github.com/example/kernel",
+          "discussion_url": null
+        }
+      ]
+    }
+  ],
+  "weights": {
+    "relevance": 0.3,
+    "knowledge": 0.25,
+    "heat": 0.2,
+    "freshness": 0.15,
+    "credibility": 0.1
+  }
+}
