@@ -1,0 +1,60 @@
+[
+  {
+    "title": "CUDA kernel inference engine",
+    "score": 12000,
+    "_source": "github",
+    "url": "https://github.com/example/kernel",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04",
+    "stars_gained": 12000
+  },
+  {
+    "title": "How AI privacy affects everyday work and email",
+    "score": 220,
+    "_source": "reddit",
+    "url": "https://openai.com/example",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04",
+    "discussion_url": "https://reddit.com/r/example/comments/a"
+  },
+  {
+    "title": "How AI privacy affects everyday work and email: guide",
+    "score": 160,
+    "_source": "hn",
+    "url": "https://openai.com/example?utm_source=hn",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04",
+    "discussion_url": "https://news.ycombinator.com/item?id=1"
+  },
+  {
+    "title": "Why AI search mistakes matter for students",
+    "score": 180,
+    "_source": "reddit",
+    "url": "https://reddit.com/r/example/comments/b",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04"
+  },
+  {
+    "title": "New model rumor",
+    "score": 900,
+    "_source": "reddit",
+    "url": "https://reddit.com/r/example/comments/c",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04"
+  },
+  {
+    "title": "Tensor compiler benchmark",
+    "score": 4000,
+    "_source": "github",
+    "url": "https://github.com/example/compiler",
+    "comments": 20,
+    "body": "",
+    "created": "2026-12-04",
+    "stars_gained": 4000
+  }
+]
